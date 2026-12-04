@@ -1,4 +1,4 @@
-
+package Model;
 import java.awt.*;
 
 public abstract class Car implements Movable {
@@ -116,5 +116,13 @@ public abstract class Car implements Movable {
     public void turnRight(){
         xy_direction_counter++;
         if (xy_direction_counter > 3){xy_direction_counter = 0;}
+    }
+        public void collision (int windowWidth, int windowHeight, int imageWidth, int imageHeight){
+            if((getX() < 0 && getDirection() == 3 )||
+            ( getY() < 0 && getDirection() == 0) || 
+            (getX() > windowWidth - 15 - imageWidth && getDirection() == 1)||
+            (getY() > windowHeight - 240 - imageHeight && getDirection() == 2 )){
+            uTurn();        
+        }
     }
 }
