@@ -1,3 +1,5 @@
+package Model;
+
 import java.util.ArrayList;
 import java.awt.*;
 import java.awt.image.BufferedImage;
