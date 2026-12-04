@@ -1,8 +1,9 @@
-
+package View;
 import javax.swing.*;
 import javax.swing.event.ChangeEvent;
 import javax.swing.event.ChangeListener;
 import java.awt.*;
+
 import java.awt.event.ActionEvent;
 import java.awt.event.ActionListener;
 
@@ -36,6 +37,9 @@ public class CarView extends JFrame {
     JButton rightButton = new JButton("→ Turn right →");
     JButton turboOnButton = new JButton("Saab Turbo on");
     JButton turboOffButton = new JButton("Saab Turbo off");
+    JButton addCar = new JButton("Add Car");
+    JButton removeCar = new JButton("Remove Car");
+
 
     JButton startButton = new JButton("Start all cars");
     JButton stopButton = new JButton("Stop all cars");
@@ -75,7 +79,7 @@ public class CarView extends JFrame {
 
         this.add(gasPanel);
 
-        controlPanel.setLayout(new GridLayout(2,4));
+        controlPanel.setLayout(new GridLayout(2,5));    //changed col to 5 from 4
 
         controlPanel.add(gasButton, 0);
         controlPanel.add(turboOnButton, 1);
@@ -83,6 +87,12 @@ public class CarView extends JFrame {
         controlPanel.add(turboOffButton, 3);
         controlPanel.add(leftButton, 4);
         controlPanel.add(rightButton, 5);
+
+        // added two buttons
+        controlPanel.add(addCar, 6);
+        controlPanel.add(removeCar,7);
+
+
         controlPanel.setPreferredSize(new Dimension((X/2)+4, 200));
         this.add(controlPanel);
         controlPanel.setBackground(Color.CYAN);
@@ -98,8 +108,6 @@ public class CarView extends JFrame {
         stopButton.setPreferredSize(new Dimension(X/5-15,200));
         this.add(stopButton);
 
-        // This actionListener is for the gas button only
-        // TODO: Create more for each component as necessary
         gasButton.addActionListener(e -> {
             carC.gas(gasAmount);            
         });
@@ -124,6 +132,16 @@ public class CarView extends JFrame {
         turboOffButton.addActionListener(e -> {
             carC.tuboOff();
         });
+
+        // TODO: Create connectors as necessary
+        turboOffButton.addActionListener(e -> {
+            // add car ;
+        });
+        turboOffButton.addActionListener(e -> {
+            // remove car ;
+        });
+
+
         // Make the panel layout more compact
         this.pack();
 
