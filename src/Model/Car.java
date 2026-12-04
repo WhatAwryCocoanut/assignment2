@@ -1,3 +1,6 @@
+package Model;
+
+import Model.Movable;
 
 import java.awt.*;
 
